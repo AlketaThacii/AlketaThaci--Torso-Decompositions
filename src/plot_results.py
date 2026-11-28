@@ -10,6 +10,7 @@ reports_folder = project_folder / "reports"
 reports_folder.mkdir(exist_ok=True)
 
 datasets = ["small", "medium", "large"]
+
 methods = [
     "Randomized Min-Degree",
     "Bounded Min-Fill",
@@ -17,10 +18,10 @@ methods = [
 ]
 
 best_widths = {method: [] for method in methods}
-runtimes = {method: [] for method in methods}
+average_runtimes = {method: [] for method in methods}
 
 for dataset in datasets:
-    csv_file = results_folder / f"{dataset}-experiment.csv"
+    csv_file = results_folder / f"{dataset}-benchmark.csv"
 
     if not csv_file.exists():
         raise SystemExit(f"Nuk u gjet skedari: {csv_file}")
@@ -30,11 +31,13 @@ for dataset in datasets:
 
         for row in rows:
             method = row["method"]
+
             best_widths[method].append(
                 int(row["best_width_at_t0"])
             )
-            runtimes[method].append(
-                float(row["time_seconds"])
+
+            average_runtimes[method].append(
+                float(row["average_time_seconds"])
             )
 
 positions = list(range(len(datasets)))
@@ -43,11 +46,12 @@ bar_width = 0.24
 figure, (width_axis, time_axis) = plt.subplots(
     1,
     2,
-    figsize=(12, 5)
+    figsize=(13, 5)
 )
 
 for index, method in enumerate(methods):
     offset = (index - 1) * bar_width
+
     method_positions = [
         position + offset
         for position in positions
@@ -62,7 +66,7 @@ for index, method in enumerate(methods):
 
     time_axis.bar(
         method_positions,
-        runtimes[method],
+        average_runtimes[method],
         bar_width,
         label=method
     )
@@ -73,7 +77,7 @@ width_axis.set_xticks(positions)
 width_axis.set_xticklabels(datasets)
 width_axis.legend()
 
-time_axis.set_title("Koha e ekzekutimit")
+time_axis.set_title("Koha mesatare e ekzekutimit")
 time_axis.set_ylabel("Sekonda")
 time_axis.set_xticks(positions)
 time_axis.set_xticklabels(datasets)
@@ -82,6 +86,9 @@ time_axis.legend()
 
 figure.tight_layout()
 
-output_file = reports_folder / "heuristic-comparison.png"
+output_file = reports_folder / "benchmark-comparison.png"
 figure.savefig(output_file, dpi=160)
+
 print(f"Grafiku u ruajt te: {output_file}")
+
+plt.show()

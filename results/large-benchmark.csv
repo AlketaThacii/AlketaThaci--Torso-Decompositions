@@ -1,0 +1,4 @@
+method,number_of_trials,best_width_at_t0,average_width_at_t0,std_width_at_t0,average_time_seconds,total_time_seconds
+Randomized Min-Degree,1,499,499,0,17.322,17.322
+Bounded Min-Fill,1,499,499,0,90.065,90.065
+Minimum Degree,1,499,499,0,13.324,13.324
