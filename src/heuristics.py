@@ -105,3 +105,42 @@ def minimum_degree(adjacency):
             heapq.heappush(heap, (new_degree, neighbor))
 
     return order
+
+def randomized_minimum_degree(adjacency, rng=None):
+    if rng is None:
+        rng = Random(42)
+
+    graph = [set(neighbors) for neighbors in adjacency]
+    remaining = set(range(len(graph)))
+    order = []
+
+    while remaining:
+        min_degree = min(
+            len(graph[node] & remaining)
+            for node in remaining
+        )
+
+        candidates = [
+            node for node in remaining
+            if len(graph[node] & remaining) == min_degree
+        ]
+
+        node = rng.choice(candidates)
+
+        neighbors = list(graph[node] & remaining)
+
+        for i in range(len(neighbors)):
+            for j in range(i + 1, len(neighbors)):
+                left = neighbors[i]
+                right = neighbors[j]
+                graph[left].add(right)
+                graph[right].add(left)
+
+        for neighbor in neighbors:
+            graph[neighbor].discard(node)
+
+        graph[node].clear()
+        remaining.remove(node)
+        order.append(node)
+
+    return order

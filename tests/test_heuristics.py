@@ -1,6 +1,8 @@
-
-from src.heuristics import minimum_degree, minimum_fill
-
+from src.heuristics import (
+    minimum_degree,
+    minimum_fill,
+    randomized_minimum_degree
+)
 
 def test_minimum_degree_returns_all_nodes():
     graph = [
@@ -59,3 +61,47 @@ def test_minimum_fill_is_reproducible():
 def test_heuristics_handle_empty_graph():
     assert minimum_degree([]) == []
     assert minimum_fill([]) == []
+
+def test_randomized_minimum_degree_returns_all_nodes():
+    adjacency = [
+        {1, 2},
+        {0, 2},
+        {0, 1, 3},
+        {2}
+    ]
+
+    order = randomized_minimum_degree(adjacency)
+
+    assert sorted(order) == list(range(4))
+
+
+def test_randomized_minimum_degree_is_reproducible():
+    adjacency = [
+        {1, 2},
+        {0, 2},
+        {0, 1, 3},
+        {2}
+    ]
+
+    order1 = randomized_minimum_degree(adjacency)
+    order2 = randomized_minimum_degree(adjacency)
+
+    assert order1 == order2
+
+
+def test_randomized_minimum_degree_does_not_modify_original_graph():
+    adjacency = [
+        {1, 2},
+        {0, 2},
+        {0, 1}
+    ]
+
+    original = [set(neighbors) for neighbors in adjacency]
+
+    randomized_minimum_degree(adjacency)
+
+    assert adjacency == original
+
+
+def test_randomized_minimum_degree_handles_empty_graph():
+    assert randomized_minimum_degree([]) == []

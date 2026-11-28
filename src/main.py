@@ -4,7 +4,11 @@ import json
 import csv
 import time
 from pathlib import Path
-from heuristics import minimum_fill, minimum_degree
+from heuristics import (
+    minimum_fill,
+    minimum_degree,
+    randomized_minimum_degree
+)
 from graph import lexo_grafin
 from elimination import (
     krijo_fqinjet,
@@ -40,28 +44,7 @@ def shto_ne_frontin_pareto(front, threshold, width, order):
 
     front.append((threshold, width, order.copy()))
 
-def krijo_renditje_min_shkalle(fqinjet, gjeneratori):
-    graf_pune = [set(fqinjet_e_nyjes) for fqinjet_e_nyjes in fqinjet]
-    nyjet_mbetura = set(range(len(graf_pune)))
-    renditja = []
 
-    while nyjet_mbetura:
-        shkalla_min = min(
-            len(graf_pune[n]) for n in nyjet_mbetura
-        )
-
-        kandidatet = [
-            n for n in nyjet_mbetura
-            if len(graf_pune[n]) == shkalla_min
-        ]
-
-        nyja = gjeneratori.choice(kandidatet)
-
-        renditja.append(nyja)
-        elimino_nyjen(graf_pune, nyja)
-        nyjet_mbetura.remove(nyja)
-
-    return renditja
 
 skedaret = {
     "small": "data/small.gr",
@@ -136,9 +119,9 @@ koha_metodave = {}
 
 fillimi_kohes = time.perf_counter()
 for prove in range(30):
-    renditja_kandidate = krijo_renditje_min_shkalle(
+    renditja_kandidate = randomized_minimum_degree(
         fqinjet,
-        gjeneratori
+        rng=gjeneratori
     )
 
     gjeresite_kandidate = llogarit_te_gjitha_gjeresite(
