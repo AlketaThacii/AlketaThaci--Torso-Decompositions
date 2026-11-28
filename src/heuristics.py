@@ -55,8 +55,6 @@ def minimum_fill(adjacency, seed=42, candidate_limit=8):
 
     return order
 
-
-
 def minimum_degree(adjacency):
     graph = [set(neighbors) for neighbors in adjacency]
     remaining = set(range(len(graph)))
