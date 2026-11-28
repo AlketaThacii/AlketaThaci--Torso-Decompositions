@@ -114,18 +114,35 @@ def randomized_minimum_degree(adjacency, rng=None):
     remaining = set(range(len(graph)))
     order = []
 
+    priorities = {
+        node: rng.random()
+        for node in remaining
+    }
+
+    versions = [0] * len(graph)
+
+    heap = [
+        (len(graph[node]), priorities[node], node, versions[node])
+        for node in remaining
+    ]
+    heapq.heapify(heap)
+
     while remaining:
-        min_degree = min(
-            len(graph[node] & remaining)
-            for node in remaining
-        )
+        while heap:
+            degree, _, node, version = heapq.heappop(heap)
 
-        candidates = [
-            node for node in remaining
-            if len(graph[node] & remaining) == min_degree
-        ]
+            if node not in remaining:
+                continue
 
-        node = rng.choice(candidates)
+            if version != versions[node]:
+                continue
+
+            if degree != len(graph[node] & remaining):
+                continue
+
+            break
+        else:
+            raise RuntimeError("Nuk u gjet nyje per eliminim")
 
         neighbors = list(graph[node] & remaining)
 
@@ -133,6 +150,7 @@ def randomized_minimum_degree(adjacency, rng=None):
             for j in range(i + 1, len(neighbors)):
                 left = neighbors[i]
                 right = neighbors[j]
+
                 graph[left].add(right)
                 graph[right].add(left)
 
@@ -142,5 +160,19 @@ def randomized_minimum_degree(adjacency, rng=None):
         graph[node].clear()
         remaining.remove(node)
         order.append(node)
+
+        for neighbor in neighbors:
+            versions[neighbor] += 1
+            new_degree = len(graph[neighbor] & remaining)
+
+            heapq.heappush(
+                heap,
+                (
+                    new_degree,
+                    priorities[neighbor],
+                    neighbor,
+                    versions[neighbor]
+                )
+            )
 
     return order

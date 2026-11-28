@@ -105,3 +105,55 @@ def test_randomized_minimum_degree_does_not_modify_original_graph():
 
 def test_randomized_minimum_degree_handles_empty_graph():
     assert randomized_minimum_degree([]) == []
+
+def test_randomized_minimum_degree_with_custom_rng():
+    from random import Random
+
+    graph = [
+        {1, 2},
+        {0, 2},
+        {0, 1, 3},
+        {2}
+    ]
+
+    rng = Random(123)
+
+    order = randomized_minimum_degree(graph, rng=rng)
+
+    assert sorted(order) == [0, 1, 2, 3]
+
+def test_randomized_minimum_degree_always_selects_minimum_degree():
+    graph = [
+        {1, 2},
+        {0, 2, 3},
+        {0, 1, 4},
+        {1, 4},
+        {2, 3}
+    ]
+
+    order = randomized_minimum_degree(graph)
+
+    work_graph = [set(neighbors) for neighbors in graph]
+    remaining = set(range(len(graph)))
+
+    for node in order:
+        degrees = {
+            n: len(work_graph[n] & remaining)
+            for n in remaining
+        }
+
+        assert degrees[node] == min(degrees.values())
+
+        neighbors = list(work_graph[node] & remaining)
+
+        for i in range(len(neighbors)):
+            for j in range(i + 1, len(neighbors)):
+                left = neighbors[i]
+                right = neighbors[j]
+                work_graph[left].add(right)
+                work_graph[right].add(left)
+
+        for neighbor in neighbors:
+            work_graph[neighbor].discard(node)
+
+        remaining.remove(node)
