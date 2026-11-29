@@ -1,44 +1,60 @@
-import random
+
 import itertools
-import pygmo as pg
+import random
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "src")
+PROJECT_FOLDER = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_FOLDER / "src"))
 
-from pareto import zgjedh_zgjidhjet_hypervolume
+from pareto import (
+    hypervolume_2d,
+    zgjedh_zgjidhjet_hypervolume,
+)
 
-random.seed(42)
 
-gabime = 0
-prova = 1000
-ref = (30, 30)
+def main():
+    random.seed(42)
 
-for _ in range(prova):
-    n = random.randint(5, 9)
+    gabime = 0
+    prova = 1000
+    ref = (30, 30)
 
-    xs = sorted(random.sample(range(1, 20), n))
-    ys = sorted(random.sample(range(1, 20), n), reverse=True)
+    for _ in range(prova):
+        n = random.randint(5, 9)
 
-    p = [(x, y, [0]) for x, y in zip(xs, ys)]
+        xs = sorted(random.sample(range(1, 20), n))
+        ys = sorted(random.sample(range(1, 20), n), reverse=True)
 
-    k = random.randint(2, n - 1)
+        p = [(x, y, [0]) for x, y in zip(xs, ys)]
+        k = random.randint(2, n - 1)
 
-    r = zgjedh_zgjidhjet_hypervolume(p, 30, k)
+        r = zgjedh_zgjidhjet_hypervolume(p, 30, k)
 
-    hv = pg.hypervolume([(x, y) for x, y, _ in r]).compute(ref)
+        hv = hypervolume_2d(
+            [(x, y) for x, y, _ in r],
+            ref
+        )
 
-    kombinimet = itertools.combinations(
-        [(x, y) for x, y, _ in p], k
+        opt = max(
+            hypervolume_2d(list(c), ref)
+            for c in itertools.combinations(
+                [(x, y) for x, y, _ in p], k
+            )
+        )
+
+        if hv < opt:
+            gabime += 1
+
+    print("Rastet gjithsej:", prova)
+    print("Raste jo optimale:", gabime)
+    print("Raste optimale:", prova - gabime)
+    print(
+        "Suksesi:",
+        round((prova - gabime) / prova * 100, 2),
+        "%"
     )
 
-    opt = max(
-        pg.hypervolume(list(c)).compute(ref)
-        for c in kombinimet
-    )
 
-    if hv < opt:
-        gabime += 1
-
-print("Rastet gjithsej:", prova)
-print("Raste jo optimale:", gabime)
-print("Raste optimale:", prova - gabime)
+if __name__ == "__main__":
+    main()

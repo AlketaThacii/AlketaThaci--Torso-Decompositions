@@ -86,7 +86,7 @@ time_axis.legend()
 
 figure.tight_layout()
 
-output_file = reports_folder / "benchmark-comparison.png"
+output_file = reports_folder / "heuristic-comparison.png"
 figure.savefig(output_file, dpi=160)
 
 print(f"Grafiku u ruajt te: {output_file}")

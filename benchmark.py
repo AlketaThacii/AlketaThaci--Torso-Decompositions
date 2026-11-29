@@ -21,7 +21,7 @@ RESULTS_FOLDER = PROJECT_FOLDER / "results"
 RESULTS_FOLDER.mkdir(exist_ok=True)
 
 DATASETS = {
-    "large": 1
+    "large": 5
 }
 
 METHODS = [
