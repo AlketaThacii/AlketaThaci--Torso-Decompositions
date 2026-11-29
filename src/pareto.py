@@ -1,3 +1,4 @@
+
 def hypervolume_2d(pikat, pika_referuese):
 
     if not pikat:
@@ -20,7 +21,6 @@ def hypervolume_2d(pikat, pika_referuese):
         )
 
     return siperfaqja
-
 
 
 def zgjedh_zgjidhjet_hypervolume(
@@ -59,3 +59,66 @@ def zgjedh_zgjidhjet_hypervolume(
         zgjidhjet.pop(indeksi)
 
     return zgjidhjet
+
+
+def permirso_zgjidhjet_local_search(
+    zgjidhjet,
+    numri_nyjeve,
+    kufiri=20
+):
+    """
+    Përmirëson zgjidhjet e përzgjedhura me Local Search.
+    Provon zëvendësimin e një pike me një pikë tjetër
+    nga fronti Pareto, derisa nuk gjendet përmirësim.
+    """
+
+    if len(zgjidhjet) <= kufiri:
+        return sorted(zgjidhjet, key=lambda p: p[0])
+
+    zgjidhjet = sorted(zgjidhjet, key=lambda p: p[0])
+
+    te_zgjedhura = zgjedh_zgjidhjet_hypervolume(
+        zgjidhjet,
+        numri_nyjeve,
+        kufiri
+    )
+
+    while True:
+        pikat_aktuale = [
+            (p[0], p[1]) for p in te_zgjedhura
+        ]
+
+        hv_aktual = hypervolume_2d(
+            pikat_aktuale,
+            (numri_nyjeve, numri_nyjeve)
+        )
+
+        u_permiresua = False
+
+        for i in range(len(te_zgjedhura)):
+            for kandidati in zgjidhjet:
+
+                if (kandidati[0], kandidati[1]) in pikat_aktuale:
+                    continue
+
+                provë = te_zgjedhura.copy()
+                provë[i] = kandidati
+                provë.sort(key=lambda p: p[0])
+
+                hv_i_ri = hypervolume_2d(
+                    [(p[0], p[1]) for p in provë],
+                    (numri_nyjeve, numri_nyjeve)
+                )
+
+                if hv_i_ri > hv_aktual:
+                    te_zgjedhura = provë
+                    u_permiresua = True
+                    break
+
+            if u_permiresua:
+                break
+
+        if not u_permiresua:
+            break
+
+    return te_zgjedhura

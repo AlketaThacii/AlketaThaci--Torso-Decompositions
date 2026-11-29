@@ -41,3 +41,34 @@ def test_nuk_ndryshohen_zgjidhjet_origjinale():
     )
 
     assert zgjidhjet == kopja
+
+def test_local_search_kthen_kufirin_e_zgjidhjeve():
+    from src.pareto import permirso_zgjidhjet_local_search
+
+    zgjidhjet = [
+        (i, 30 - i, list(range(5)))
+        for i in range(25)
+    ]
+
+    rezultati = permirso_zgjidhjet_local_search(
+        zgjidhjet, 30, 20
+    )
+
+    assert len(rezultati) == 20
+
+
+def test_local_search_nuk_ndryshon_zgjidhjet_origjinale():
+    from src.pareto import permirso_zgjidhjet_local_search
+
+    zgjidhjet = [
+        (i, 30 - i, list(range(5)))
+        for i in range(25)
+    ]
+
+    kopja = zgjidhjet.copy()
+
+    permirso_zgjidhjet_local_search(
+        zgjidhjet, 30, 20
+    )
+
+    assert zgjidhjet == kopja

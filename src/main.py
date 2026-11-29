@@ -16,7 +16,10 @@ from elimination import (
     llogarit_gjeresine,
     llogarit_gjeresite as llogarit_te_gjitha_gjeresite
 )
-from pareto import zgjedh_zgjidhjet_hypervolume
+from pareto import (
+    zgjedh_zgjidhjet_hypervolume,
+    permirso_zgjidhjet_local_search
+)
 
 
 def pika_dominon(pika1, pika2):
@@ -254,7 +257,7 @@ print(
 
 print(f"Gjerësia me renditjen e re e {niveli}:", gjeresia_min)
 
-pareto_zgjidhjet = zgjedh_zgjidhjet_hypervolume(
+pareto_zgjidhjet = permirso_zgjidhjet_local_search(
     pareto_zgjidhjet,
     numri_nyjeve,
     kufiri=20

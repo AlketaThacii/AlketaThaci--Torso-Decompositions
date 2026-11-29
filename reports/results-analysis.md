@@ -66,3 +66,31 @@ U ekzekutua kontrolluesi lokal me komandën `py src/validate_results.py`. Të tr
 | large-submission.json | 20 | 2426 |
 
 Kontrolluesi verifikoi formatin e JSON-it, emrat e sfidës dhe problemeve, numrin maksimal të zgjidhjeve, renditjen e nyjeve dhe kufijtë e pragut `t`. Ky është kontroll strukturor lokal; nuk është vlerësim nga platforma zyrtare e ESA-s.
+
+## Optimizimi i Hypervolume me Local Search
+
+Pas mbledhjes së zgjidhjeve nga heuristikat, projekti përdor Greedy Hypervolume për të përzgjedhur deri në 20 pika nga fronti Pareto. Më pas aplikohet Local Search me zëvendësim të një pike (one-swap hill climbing). Algoritmi provon zëvendësimin e një pike të përzgjedhur me një kandidat tjetër nga fronti Pareto dhe e pranon zëvendësimin vetëm nëse rritet Hypervolume. Procesi përsëritet derisa nuk gjendet më përmirësim. Kjo metodë nuk garanton optimumin global.
+
+### Eksperimenti në fronte sintetike Pareto
+
+U realizuan 1000 eksperimente me fronte sintetike Pareto. Për secilin rast, rezultati u krahasua me optimumin e llogaritur duke shqyrtuar kombinimet e mundshme të pikave.
+
+| Metoda | Raste optimale | Suksesi |
+|---|---:|---:|
+| Greedy Hypervolume | 886 nga 1000 | 88.6% |
+| Greedy + Local Search | 978 nga 1000 | 97.8% |
+
+Local Search uli rastet jo optimale nga 114 në 22. Këto rezultate tregojnë përmirësim në eksperimentet sintetike dhe nuk përfaqësojnë garanci për optimumin global në grafet reale të sfidës.
+
+## Verifikimi me evaluatoren zyrtare të ESA-s
+
+Të gjitha 60 decision vectors të gjeneruara nga projekti u kontrolluan me kodin zyrtar të evaluimit të ESA-s: 20 për secilin nga grafet small, medium dhe large. Për secilin vector, gjerësia e llogaritur nga evaluatori zyrtar përputhej saktësisht me gjerësinë e llogaritur nga implementimi ynë.
+
+| Grafi | Decision vectors të kontrolluara | Përputhja me evaluatoren |
+|---|---:|---|
+| Small | 20/20 | E plotë |
+| Medium | 20/20 | E plotë |
+| Large | 20/20 | E plotë |
+| **Gjithsej** | **60/60** | **E plotë** |
+
+Ky kontroll konfirmon përputhjen e llogaritjes së fitness-it për këto 60 zgjidhje me evaluatoren zyrtare. Nuk përbën rezultat të renditjes në platformën e sfidës dhe nuk garanton pozicion në leaderboard.

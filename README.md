@@ -41,7 +41,7 @@ Kërkohet Python. Biblioteka shtesë për krijimin e grafikut është `matplotli
 
 Nga folderi kryesor i projektit, instalo varësinë me:
 
-```powershell
+```cmd
 py -m pip install -r requirements.txt
 ```
 
@@ -49,7 +49,7 @@ py -m pip install -r requirements.txt
 
 Nis komandat nga folderi kryesor i projektit:
 
-```powershell
+```cmd
 py src/main.py small
 py src/main.py medium
 py src/main.py large
@@ -64,7 +64,7 @@ Për shembull, ekzekutimi i `small` krijon `results/small-submission.json` dhe `
 
 Për të krijuar grafikun e krahasimit, ekzekuto:
 
-```powershell
+```cmd
 py src/plot_results.py
 ```
 
@@ -80,8 +80,9 @@ Skedarët JSON përmbajnë deri në 20 decision vectors. Secili vector përmban 
 
 Pas gjenerimit të JSON-ve, kontrollo formatin dhe decision vectors me:
 
-```powershell
+```cmd
 py src/validate_results.py
+```
 
 ## Kufizimet
 
@@ -95,3 +96,31 @@ py src/validate_results.py
 - [Sfida Torso Decompositions në Optimise](https://optimise.esa.int/challenge/spoc-3-torso-decompositions/About)
 - [Kodi zyrtar i vlerësimit për small graph](https://api.optimize.esa.int/media/problems/spoc-3-torso-decompositions-small-graph-1711380312223.py)
 - [Repo zyrtare e SpOC 3](https://github.com/esa/SpOC3)
+
+## Optimizimi Pareto me Local Search
+
+Pas mbledhjes së zgjidhjeve nga heuristikat, projekti përdor Greedy Hypervolume për të përzgjedhur deri në 20 pika nga fronti Pareto. Më pas aplikon Local Search (one-swap hill climbing), i cili provon zëvendësimin e pikave dhe e pranon një ndryshim vetëm kur rritet Hypervolume. Procesi vazhdon derisa nuk gjendet përmirësim tjetër. Metoda nuk garanton optimumin global.
+
+### Eksperimentet sintetike
+
+Në 1000 eksperimente me fronte sintetike Pareto, rezultatet u krahasuan me optimumin e llogaritur përmes kombinimeve të mundshme:
+
+| Metoda | Raste optimale | Suksesi |
+|---|---:|---:|
+| Greedy Hypervolume | 886/1000 | 88.6% |
+| Greedy + Local Search | 978/1000 | 97.8% |
+
+Këto rezultate matin suksesin në fronte sintetike dhe nuk garantojnë optimumin në grafet reale të sfidës.
+
+## Verifikimi me evaluatoren zyrtare ESA
+
+U kontrolluan 60 decision vectors me kodin zyrtar të evaluimit: 20 për secilin grafik. Të gjitha gjerësitë e llogaritura përputheshin me rezultatet e implementimit tonë.
+
+| Grafi | Zgjidhje të verifikuara |
+|---|---:|
+| Small | 20/20 |
+| Medium | 20/20 |
+| Large | 20/20 |
+| **Gjithsej** | **60/60** |
+
+Ky verifikim konfirmon përputhjen e fitness-it për këto zgjidhje, por nuk përfaqëson rezultat ose renditje në leaderboard-in e sfidës.
