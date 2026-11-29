@@ -16,10 +16,11 @@ def minimum_fill(adjacency, seed=42, candidate_limit=8):
         }
 
 
-        candidates = sorted(
+        candidates = heapq.nsmallest(
+            candidate_limit,
             remaining,
             key=lambda node: (degrees[node], node)
-        )[:candidate_limit]
+        )
 
         best_fill = None
         best_candidates = []
