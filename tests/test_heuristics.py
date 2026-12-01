@@ -157,3 +157,52 @@ def test_randomized_minimum_degree_always_selects_minimum_degree():
             work_graph[neighbor].discard(node)
 
         remaining.remove(node)
+
+def test_minimum_fill_does_not_modify_original_graph():
+    graph = [
+        {1, 2},
+        {0, 2},
+        {0, 1, 3},
+        {2}
+    ]
+
+    original = [set(neighbors) for neighbors in graph]
+
+    minimum_fill(graph, seed=42)
+
+    assert graph == original
+
+
+def test_heuristics_handle_single_node():
+    graph = [set()]
+
+    assert minimum_degree(graph) == [0]
+    assert minimum_fill(graph) == [0]
+    assert randomized_minimum_degree(graph) == [0]
+
+
+def test_heuristics_handle_disconnected_graph():
+    graph = [
+        {1},
+        {0},
+        set(),
+        {4},
+        {3}
+    ]
+
+    assert sorted(minimum_degree(graph)) == list(range(5))
+    assert sorted(minimum_fill(graph)) == list(range(5))
+    assert sorted(randomized_minimum_degree(graph)) == list(range(5))
+
+
+def test_minimum_fill_with_candidate_limit_one():
+    graph = [
+        {1, 2},
+        {0, 2},
+        {0, 1, 3},
+        {2}
+    ]
+
+    order = minimum_fill(graph, seed=42, candidate_limit=1)
+
+    assert sorted(order) == list(range(4))
