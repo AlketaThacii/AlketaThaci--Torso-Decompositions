@@ -124,3 +124,49 @@ def test_local_search_with_fewer_than_limit():
 
 def test_hypervolume_with_single_point():
     assert hypervolume_2d([(2, 3)], (5, 5)) == 6
+
+def test_greedy_removes_point_with_smallest_hypervolume_loss():
+    from src.pareto import hypervolume_2d
+
+    zgjidhjet = [
+        (0, 9, [0, 1]),
+        (2, 7, [1, 0]),
+        (5, 6, [0, 1]),
+        (7, 2, [1, 0]),
+        (9, 1, [0, 1])
+    ]
+
+    pikat = [(p[0], p[1]) for p in zgjidhjet]
+    hv_fillestar = hypervolume_2d(pikat, (10, 10))
+
+    humbjet_reale = []
+
+    for i in range(len(zgjidhjet)):
+        pikat_pa_piken = [
+            (p[0], p[1])
+            for j, p in enumerate(zgjidhjet)
+            if j != i
+        ]
+
+        hv_pas_heqjes = hypervolume_2d(
+            pikat_pa_piken, (10, 10)
+        )
+
+        humbjet_reale.append(
+            hv_fillestar - hv_pas_heqjes
+        )
+
+    indeksi_me_humbjen_me_te_vogel = humbjet_reale.index(
+        min(humbjet_reale)
+    )
+
+    rezultati = zgjedh_zgjidhjet_hypervolume(
+        zgjidhjet, 10, 4
+    )
+
+    pritet = [
+        p for i, p in enumerate(zgjidhjet)
+        if i != indeksi_me_humbjen_me_te_vogel
+    ]
+
+    assert rezultati == pritet
