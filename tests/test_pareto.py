@@ -72,3 +72,55 @@ def test_local_search_nuk_ndryshon_zgjidhjet_origjinale():
     )
 
     assert zgjidhjet == kopja
+
+def test_local_search_does_not_reduce_hypervolume():
+    from src.pareto import (
+        permirso_zgjidhjet_local_search,
+        hypervolume_2d
+    )
+
+    zgjidhjet = [
+        (i, 30 - i, list(range(5)))
+        for i in range(25)
+    ]
+
+    fillestaret = zgjedh_zgjidhjet_hypervolume(
+        zgjidhjet, 30, 20
+    )
+
+    rezultati = permirso_zgjidhjet_local_search(
+        zgjidhjet, 30, 20
+    )
+
+    hv_fillestar = hypervolume_2d(
+        [(p[0], p[1]) for p in fillestaret],
+        (30, 30)
+    )
+
+    hv_perfundimtar = hypervolume_2d(
+        [(p[0], p[1]) for p in rezultati],
+        (30, 30)
+    )
+
+    assert hv_perfundimtar >= hv_fillestar
+
+
+def test_local_search_with_fewer_than_limit():
+    from src.pareto import permirso_zgjidhjet_local_search
+
+    zgjidhjet = [
+        (0, 5, [0, 1]),
+        (2, 3, [1, 0]),
+        (4, 1, [0, 1])
+    ]
+
+    rezultati = permirso_zgjidhjet_local_search(
+        zgjidhjet, 5, 20
+    )
+
+    assert len(rezultati) == 3
+    assert rezultati == sorted(zgjidhjet, key=lambda p: p[0])
+
+
+def test_hypervolume_with_single_point():
+    assert hypervolume_2d([(2, 3)], (5, 5)) == 6
