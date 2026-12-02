@@ -58,7 +58,7 @@ Grafiku `heuristic-comparison.png` paraqet gjeresine me te mire per `t = 0` dhe 
 
 ## Kufizimet e krahasimit
 
-Brenda secilit grafik, te tri metodat u ekzekutuan me numer te njejte provash: 10 per `small`, 3 per `medium` dhe 5 per `large`. Kjo mundeson krahasim me te drejte brenda seciles madhesi grafiku.
+Brenda secilit grafik, te tri metodat u ekzekutuan me numer te njejte provash: 10 per `small`, 3 per `medium` dhe 5 per `large`. Kjo mundeson krahasim me te drejte te rezultateve brenda seciles madhesi grafiku.
 
 Megjithate, numri i provave ndryshon ndermjet madhesive te grafikeve. Prandaj, koha totale e ekzekutimit nuk duhet te perdoret si krahasim i drejtperdrejte i shpejtesise ndermjet grafikeve te ndryshem. Per kete qellim perdoret koha mesatare per prove.
 
@@ -84,7 +84,7 @@ Ky eshte kontroll strukturor lokal; nuk eshte vleresim nga platforma zyrtare e E
 
 Gjate analizes se grafikut Large (2426 nyje dhe 253895 brinje), u identifikua nje klike me 500 nyje, e formuar nga nyja 1026 dhe 499 fqinjet e saj.
 
-Verifikimi automatik konfirmoi se te gjitha 124750 brinjet e mundshme ndermjet ketyre 500 nyjeve ekzistojne. Prandaj, nen-grafi i induktuar eshte nje klike e plote \(K_{500}\).
+Verifikimi automatik me skriptin `experiments/verify_large_lower_bound.py` konfirmoi se te gjitha 124750 brinjet e mundshme ndermjet ketyre 500 nyjeve ekzistojne. Prandaj, nen-grafi i induktuar eshte nje klike e plote \(K_{500}\).
 
 Nga vetia e treewidth-it per kliken:
 
@@ -98,7 +98,9 @@ Meqe kjo klike eshte nen-graf i grafikut Large, atehere:
 tw(G)\geq 499
 \]
 
-Algoritmi yne prodhon nje renditje eliminimi me gjeresi 499, prandaj:
+Per kufirin e siperm, skripti `experiments/analyze_large_width.py` krijoi nje renditje eliminimi me `Randomized Min-Degree` dhe seed 42. Llogaritja e shkalles gjate eliminimit konfirmoi gjeresine maksimale 499. Nyja 1026 u eliminua ne poziten 1926 dhe ishte e vetmja nyje qe arriti kete shkalle maksimale.
+
+Prandaj:
 
 \[
 tw(G)\leq 499
@@ -110,8 +112,7 @@ Duke kombinuar te dy kufijte:
 \boxed{tw(G)=499}
 \]
 
-**Perfundim:** Algoritmi arrin treewidth-in optimal per grafikun Large. Ky rezultat mbeshtetet ne nje kufi te poshtem matematikor dhe ne nje renditje eliminimi te verifikuar, jo vetem ne krahasime eksperimentale.
-
+**Perfundim:** Treewidth-i i grafikut Large eshte matematikisht i provuar te jete 499. Rezultati mbeshtetet ne nje kufi te poshtem te vertetuar nga klika \(K_{500}\) dhe ne nje renditje eliminimi te verifikuar me gjeresi 499, jo vetem ne krahasime eksperimentale.
 
 ## Optimizimi i Hypervolume me Local Search
 
@@ -145,7 +146,7 @@ Per secilin vector, gjeresia e llogaritur nga evaluatori zyrtar perputhej saktes
 
 Ky kontroll konfirmon perputhjen e llogaritjes se fitness-it per keto 60 zgjidhje me evaluatoren zyrtare. Nuk perben rezultat te renditjes ne platformen e sfides dhe nuk garanton pozicion ne leaderboard.
 
-Shenim: Verifikimi 60/60 eshte kryer para ndryshimit te fundit ne kodin e heuristikes. Skedaret e dorezimit nuk kane ndryshuar, por ky verifikim duhet perseritur nese deshirojme te konfirmojme edhe versionin aktual te kodit.
+Shenim: Verifikimi 60/60 eshte kryer me nje version te meparshem te kodit te heuristikes. Skedaret JSON te dorezimit nuk kane ndryshuar pas ketij verifikimi, prandaj rezultatet e kontrollit vlejne per 60 decision vectors qe permbajne. Megjithate, verifikimi nuk perben vleresim te versionit aktual te kodit ne platformen zyrtare te ESA-s.
 
 
 ## Eksperimente shtese dhe analiza e parametrave
@@ -169,7 +170,7 @@ Konfigurimi me 32 kandidate arriti gjeresine me te mire, por kerkoi me shume koh
 
 U testuan 10 seed-e te ndryshme: 11, 22, 33, 44, 55, 66, 77, 88, 99 dhe 110.
 
-Te gjitha 10 ekzekutimet arriten gjeresi 499. Kgit diff --checkoha totale per prove, duke perfshire krijimin e renditjes dhe llogaritjen e gjeresise, ishte 19.13 deri ne 21.01 sekonda. Keto kohe nuk jane drejtpersedrejti te krahasueshme me benchmark-un kryesor, i cili mat vetem krijimin e renditjes.
+Te gjitha 10 ekzekutimet arriten gjeresi 499. Koha totale per prove, duke perfshire krijimin e renditjes dhe llogaritjen e gjeresise, ishte 19.13 deri ne 21.01 sekonda. Keto kohe nuk jane drejtpersedrejti te krahasueshme me benchmark-un kryesor, i cili mat vetem krijimin e renditjes.
 
 Ky rezultat tregon qendrueshmeri te mire te metodes ne kete grafik dhe konfirmon se rezultati 499 nuk varet vetem nga nje seed i vetem.
 
@@ -177,9 +178,7 @@ Ky rezultat tregon qendrueshmeri te mire te metodes ne kete grafik dhe konfirmon
 
 Gjate analizes se renditjes se eliminimit me seed 42, nyja 1026 u identifikua si nyja e vetme qe arrin shkallen maksimale 499 gjate eliminimit. Ajo eliminohet ne poziten 1926.
 
-Nyja ka 499 fqinje. Ne grafikun fillestar, ndermjet ketyre fqinjeve ekzistojne 124251 brinje, qe eshte numri maksimal i mundshem per 499 nyje. Shkalla e seciles nyje brenda ketij nen-grafi eshte 498.
-
-Prandaj, 499 fqinjet formojne nje klike K499 dhe, se bashku me nyjen 1026, formojne kliken K500.
+Nyja ka 499 fqinje. Ne grafikun fillestar, ndermjet tyre ekzistojne 124251 brinje, qe eshte numri maksimal i mundshem i brinjeve per 499 nyje. Prandaj, 499 fqinjet formojne nje klike K499 dhe, se bashku me nyjen 1026, formojne kliken K500.
 
 ### Testimi i pozites se nyjes kritike
 
