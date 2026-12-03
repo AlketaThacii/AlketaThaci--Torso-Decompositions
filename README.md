@@ -1,53 +1,81 @@
 # Torso Decompositions
 
-Projekt për zgjidhjen dhe analizimin e problemit **Torso Decompositions** të sfidës SpOC 3 të Agjencisë Evropiane të Hapësirës (ESA).
+Ky projekt eshte zhvilluar per zgjidhjen dhe analizimin e problemit **Torso Decompositions**, pjese e sfides SpOC 3 te Agjencise Evropiane te Hapesires (ESA).
 
-## Përshkrimi i problemit
+## Pershkrimi i problemit
 
-Grafi përbëhet nga nyje dhe brinjë. Programi provon renditje të ndryshme për eliminimin e nyjeve. Kur eliminohet një nyje, fqinjët e saj lidhen mes vete me brinjë të reja (*fill-in edges*).
+Grafi perbehet nga nyje dhe brinje. Qellimi eshte te gjendet nje renditje sa me e mire per eliminimin e nyjeve. Gjate eliminimit te nje nyje, te gjithe fqinjet e saj lidhen mes vete me brinje te reja (*fill-in edges*).
 
-Një zgjidhje përbëhet nga:
+Nje zgjidhje perbehet nga:
+- renditja e nyjeve;
+- pragu `t`.
 
-- një renditje e nyjeve;
-- një prag `t`.
+Programi provon renditje te ndryshme, llogarit gjeresine per pragje te ndryshme dhe ruan zgjidhjet e perzgjedhura ne formatin JSON qe kerkon sfida.
 
-Programi llogarit objektivat për pragje të ndryshme dhe ruan zgjidhje të mira në formatin JSON të sfidës. Vlerësuesi zyrtar i kthen objektivat si shkalla maksimale e torso-s pas pragut dhe vlera e pragut.
+## Metodat e perdorura
 
-## Metodat
+Ne projekt jane implementuar dhe krahasuar tri metoda per krijimin e renditjeve te eliminimit:
 
-Projekti krahason tri metoda:
+- **Randomized Min-Degree:** zgjedh nyjen qe ka numrin me te vogel te fqinjeve. Kur disa nyje kane te njejten shkalle, zgjedhja behet ne menyre te rastesishme. Ne programin kryesor ekzekutohen 30 prova me faren `42`.
+- **Bounded Min-Fill:** shqyrton deri ne tete nyjet me shkallen me te vogel dhe zgjedh ate qe krijon me pak brinje te reja gjate eliminimit. Numri i provave ndryshon varesisht nga madhesia e grafit.
+- **Minimum Degree:** zgjedh nyjen me shkallen me te vogel. Nese disa nyje kane te njejten shkalle, zgjedh ate me numrin me te vogel. Ekzekutohet nje here.
 
-- **Randomized Min-Degree:** zgjedh nyjen me më së paku fqinjë. Në barazim zgjedh rastësisht. Përdor 30 prova dhe farën `42`.
-- **Bounded Min-Fill:** shqyrton tetë nyjet me shkallën më të vogël dhe zgjedh atë që kërkon më pak brinjë të reja. Numri i provave varet nga madhësia e grafit.
-- **Minimum Degree:** zgjedh nyjen me më së paku fqinjë; në barazim zgjedh nyjen me numrin më të vogël. Ekzekutohet një herë.
+Numri i provave per secilen metode ne programin kryesor eshte:
 
-Për të kufizuar kohën e llogaritjes, Bounded Min-Fill shqyrton vetëm tetë kandidatë në çdo hap. Prandaj është një variant i kufizuar i metodës Min-Fill.
+| Metoda | Small | Medium | Large |
+|---|---:|---:|---:|
+| Randomized Min-Degree | 30 | 30 | 30 |
+| Bounded Min-Fill | 30 | 5 | 1 |
+| Minimum Degree | 1 | 1 | 1 |
+
+Bounded Min-Fill perdor vetem tete kandidatet me shkallen me te vogel ne cdo hap, ne menyre qe koha e ekzekutimit te jete me e kufizuar. Per kete arsye, eshte nje version i kufizuar i metodes Min-Fill.
 
 ## Struktura e projektit
 
 ```text
 Torso-Decompositions/
-├── data/        grafët hyrës në formatin .gr
-├── reports/     grafiku dhe analiza e rezultateve
-├── results/     skedarët JSON dhe CSV
-├── src/         kodi Python
+├── data/
+│   ├── small.gr
+│   ├── medium.gr
+│   └── large.gr
+├── experiments/
+│   └── skriptet per eksperimente dhe analiza
+├── reports/
+│   ├── heuristic-comparison.png
+│   └── results-analysis.md
+├── results/
+│   └── skedaret JSON dhe CSV
+├── src/
+│   ├── elimination.py
+│   ├── graph.py
+│   ├── heuristics.py
+│   ├── main.py
+│   ├── pareto.py
+│   ├── plot_results.py
+│   └── validate_results.py
+├── tests/
+│   ├── test_elimination.py
+│   ├── test_graph.py
+│   ├── test_heuristics.py
+│   └── test_pareto.py
+├── benchmark.py
 ├── requirements.txt
 └── README.md
 ```
 
 ## Instalimi
 
-Kërkohet Python. Biblioteka shtesë për krijimin e grafikut është `matplotlib`.
+Per ta ekzekutuar projektin nevojitet Python dhe bibliotekat `matplotlib` dhe `pytest`.
 
-Nga folderi kryesor i projektit, instalo varësinë me:
+Nga folderi kryesor i projektit, instalimi behet me komanden:
 
 ```cmd
 py -m pip install -r requirements.txt
 ```
 
-## Ekzekutimi
+## Ekzekutimi i programit
 
-Nis komandat nga folderi kryesor i projektit:
+Programi mund te ekzekutohet per secilin nga tre grafet duke perdorur komandat:
 
 ```cmd
 py src/main.py small
@@ -55,72 +83,124 @@ py src/main.py medium
 py src/main.py large
 ```
 
-Çdo komandë lexon grafın përkatës nga `data/` dhe krijon ose përditëson:
+Komandat duhet te ekzekutohen nga folderi kryesor i projektit. Nese nuk specifikohet emri i grafit, programi perdor `small` si vlere te parazgjedhur.
 
-- `results/<grafi>-submission.json`
-- `results/<grafi>-experiment.csv`
+Pas ekzekutimit, per secilin graf krijohen dy skedare ne folderin `results/`:
 
-Për shembull, ekzekutimi i `small` krijon `results/small-submission.json` dhe `results/small-experiment.csv`.
+- `<grafi>-submission.json` – permban zgjidhjet qe dorezohen ne formatin e kerkuar nga sfida.
+- `<grafi>-experiment.csv` – ruan rezultatet e provave per metodat e perdorura.
 
-Për të krijuar grafikun e krahasimit, ekzekuto:
+Skedari JSON permban deri ne 20 *decision vectors*. Secili prej tyre perfshin renditjen e nyjeve dhe pragun `t`.
+
+## Benchmark-u i metodave
+
+Per te ekzekutuar benchmark-un e vecante, perdoret komanda:
+
+```cmd
+py benchmark.py
+```
+
+Ky skript aktualisht ekzekuton vetem grafikun Large, me pese prova per secilen nga tri metodat. Rezultatet ruhen ne:
+
+```text
+results/large-benchmark.csv
+```
+
+Benchmark-u mat gjeresine per `t = 0` dhe kohen qe i nevojitet seciles metode per te krijuar renditjen e nyjeve.
+
+## Krijimi i grafikut te rezultateve
+
+Per te krijuar grafikun qe krahason rezultatet e tri metodave, ekzekutohet:
 
 ```cmd
 py src/plot_results.py
 ```
 
-Grafiku ruhet te `reports/heuristic-comparison.png`. Ky skript kërkon që CSV-të për `small`, `medium` dhe `large` të jenë krijuar paraprakisht.
+Grafiku ruhet ne:
 
-## Rezultatet dhe analiza
-
-Analiza eksperimentale gjendet te `reports/results-analysis.md`. Ajo përmbledh gjerësinë për `t = 0`, kohën dhe numrin e provave për secilën metodë.
-
-Skedarët JSON përmbajnë deri në 20 decision vectors. Secili vector përmban renditjen e nyjeve dhe pragun `t`. Programi kontrollon që renditja përmban secilën nyje një herë dhe që pragu është brenda kufijve.
-
-## Kontrollimi i rezultateve
-
-Pas gjenerimit të JSON-ve, kontrollo formatin dhe decision vectors me:
-
-```cmd
-py src/validate_results.py
+```text
+reports/heuristic-comparison.png
 ```
 
-## Kufizimet
+Skripti perdor te dhenat nga tre skedaret `small-benchmark.csv`, `medium-benchmark.csv` dhe `large-benchmark.csv`, te cilet duhet te ekzistojne paraprakisht ne folderin `results/`.
 
-- Metodat janë heuristika dhe nuk garantojnë gjetjen e zgjidhjes optimale.
-- Numri i provave ndryshon sipas metodës dhe grafit; kohët totale nuk janë krahasim me buxhet të barabartë.
-- Tabela eksperimentale paraqet gjerësinë për `t = 0`. JSON-et përmbajnë zgjidhje edhe për pragje të tjera.
-- Bounded Min-Fill kontrollon vetëm tetë kandidatë për të kufizuar kohën e ekzekutimit.
+Aktualisht, benchmark-u i vecante perditeson vetem rezultatet e grafikut Large. Rezultatet per Small dhe Medium jane marre nga ekzekutime te meparshme. Per kete arsye, kohet e paraqitura ne grafik jane matur ne sesione te ndryshme dhe duhet te krahasohen duke pasur parasysh kete dallim.
 
-## Burimet
+## Optimizimi Pareto dhe Local Search
 
-- [Sfida Torso Decompositions në Optimise](https://optimise.esa.int/challenge/spoc-3-torso-decompositions/About)
-- [Kodi zyrtar i vlerësimit për small graph](https://api.optimize.esa.int/media/problems/spoc-3-torso-decompositions-small-graph-1711380312223.py)
-- [Repo zyrtare e SpOC 3](https://github.com/esa/SpOC3)
+Pasi mblidhen zgjidhjet nga tri metodat, programi krijon frontin Pareto duke marre parasysh pragun dhe gjeresine perkatese.
 
-## Optimizimi Pareto me Local Search
+Me pas perdoren dy hapa per perzgjedhjen dhe permiresimin e zgjidhjeve:
 
-Pas mbledhjes së zgjidhjeve nga heuristikat, projekti përdor Greedy Hypervolume për të përzgjedhur deri në 20 pika nga fronti Pareto. Më pas aplikon Local Search (one-swap hill climbing), i cili provon zëvendësimin e pikave dhe e pranon një ndryshim vetëm kur rritet Hypervolume. Procesi vazhdon derisa nuk gjendet përmirësim tjetër. Metoda nuk garanton optimumin global.
+- **Greedy Hypervolume** zgjedh deri ne 20 pika nga fronti Pareto.
+- **Local Search** perdor metoden *one-swap hill climbing* per te provuar zevendesimin e pikave. Nje ndryshim pranohet vetem nese e rrit vleren e Hypervolume.
+
+Ky proces vazhdon derisa nuk gjendet me ndonje zevendesim qe e permireson rezultatin. Metoda ndihmon ne perzgjedhjen e zgjidhjeve me te mira, por nuk garanton gjetjen e optimumit global.
 
 ### Eksperimentet sintetike
 
-Në 1000 eksperimente me fronte sintetike Pareto, rezultatet u krahasuan me optimumin e llogaritur përmes kombinimeve të mundshme:
+Per te vleresuar ndikimin e Local Search, jane realizuar 1000 eksperimente me fronte sintetike Pareto. Rezultatet jane krahasuar me optimumin e llogaritur duke kontrolluar kombinimet e mundshme.
 
 | Metoda | Raste optimale | Suksesi |
 |---|---:|---:|
 | Greedy Hypervolume | 886/1000 | 88.6% |
 | Greedy + Local Search | 978/1000 | 97.8% |
 
-Këto rezultate matin suksesin në fronte sintetike dhe nuk garantojnë optimumin në grafet reale të sfidës.
+Rezultatet tregojne se Local Search e permireson perzgjedhjen ne eksperimentet sintetike. Megjithate, ato nuk garantojne arritjen e optimumit ne grafet reale te sfides.
 
-## Verifikimi me evaluatoren zyrtare ESA
+## Testimi i projektit
 
-U kontrolluan 60 decision vectors me kodin zyrtar të evaluimit: 20 për secilin grafik. Të gjitha gjerësitë e llogaritura përputheshin me rezultatet e implementimit tonë.
+Projekti permban teste per eliminimin e nyjeve, leximin dhe krijimin e grafit, metodat heuristike dhe optimizimin Pareto.
 
-| Grafi | Zgjidhje të verifikuara |
+Per t'i ekzekutuar te gjitha testet, perdoret komanda:
+
+```cmd
+py -m pytest -v
+```
+
+## Kontrollimi i rezultateve
+
+Pas gjenerimit te skedareve JSON, mund te kontrollohet nese zgjidhjet jane ne formatin e duhur duke ekzekutuar:
+
+```cmd
+py src/validate_results.py
+```
+
+Validuesi kontrollon strukturen e skedareve, numrin e zgjidhjeve, gjatesine e secilit *decision vector*, renditjen e nyjeve dhe vleren e pragut `t`.
+
+## Rezultatet dhe analiza
+
+Analiza e rezultateve gjendet ne skedarin:
+
+```text
+reports/results-analysis.md
+```
+
+Ne kete raport paraqiten rezultatet e tri metodave, krahasimi i gjeresise per `t = 0`, koha e ekzekutimit dhe eksperimentet shtese te realizuara gjate projektit.
+
+## Verifikimi me evaluatoren zyrtare te ESA-s
+
+Jane kontrolluar 60 *decision vectors* me kodin zyrtar te evaluimit te ESA-s, nga 20 per secilin grafik. Gjeresite e llogaritura nga evaluatori jane perputhur me rezultatet e implementimit tone.
+
+| Grafi | Zgjidhje te verifikuara |
 |---|---:|
 | Small | 20/20 |
 | Medium | 20/20 |
 | Large | 20/20 |
 | **Gjithsej** | **60/60** |
 
-Ky verifikim konfirmon përputhjen e fitness-it për këto zgjidhje, por nuk përfaqëson rezultat ose renditje në leaderboard-in e sfidës.
+**Shenim:** Ky verifikim eshte kryer me nje version te meparshem te kodit te heuristikave. Skedaret JSON te dorezimit nuk kane ndryshuar pas ketij verifikimi, prandaj perputhja 60/60 vlen per 60 *decision vectors* qe permbajne. Megjithate, ky kontroll nuk perben verifikim te versionit aktual te kodit ne platformen zyrtare te ESA-s dhe nuk tregon ndonje rezultat apo renditje ne *leaderboard*-in e sfides.
+
+## Kufizimet
+
+- Metodat e perdorura jane heuristika dhe nuk garantojne gjetjen e zgjidhjes optimale.
+- Numri i provave ndryshon sipas metodes dhe madhesise se grafit, prandaj kohet totale nuk paraqesin nje krahasim me numer te barabarte provash.
+- Tabela eksperimentale paraqet gjeresine per `t = 0`, ndersa skedaret JSON permbajne zgjidhje edhe per pragje te tjera.
+- Bounded Min-Fill shqyrton vetem tete kandidate ne cdo hap per ta kufizuar kohen e ekzekutimit.
+- Rezultatet e benchmark-ut per Small dhe Medium jane marre nga ekzekutime te meparshme, ndersa rezultatet per Large jane perditesuar me 3 dhjetor 2026.
+
+## Burimet
+
+- [Sfida Torso Decompositions ne Optimise](https://optimise.esa.int/challenge/spoc-3-torso-decompositions/About)
+- [Kodi zyrtar i vleresimit per Small Graph](https://api.optimize.esa.int/media/problems/spoc-3-torso-decompositions-small-graph-1711380312223.py)
+- [Repo zyrtare e SpOC 3](https://github.com/esa/SpOC3)
