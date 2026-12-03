@@ -5,66 +5,66 @@
 Ne kete projekt u krahasuan tri metoda per gjenerimin e renditjeve te eliminimit te nyjeve:
 
 - **Randomized Min-Degree** zgjedh nyjen me shkallen me te vogel. Kur ka barazim, zgjedh rastesisht mes nyjeve kandidate.
-- **Bounded Min-Fill** kontrollon tete nyjet me shkallen me te vogel dhe zgjedh ate qe krijon me pak lidhje te reja mes fqinjeve.
+- **Bounded Min-Fill** kontrollon nje numer te kufizuar nyjesh kandidate, te zgjedhura sipas shkalles me te vogel, dhe zgjedh ate qe krijon me pak lidhje te reja mes fqinjeve. Ne konfigurimin kryesor perdoren 8 kandidate.
 - **Minimum Degree** zgjedh nyjen me shkallen me te vogel. Ne rast barazimi, zgjedh nyjen me numrin me te vogel.
 
 Per secilen renditje u llogarit gjeresia per `t = 0` dhe u mat koha e ekzekutimit. Programi ruan vecmas zgjidhjet Pareto ne skedaret JSON.
 
 ## Rezultatet
 
-Tabela paraqet rezultatet e benchmark-ut per tri madhesite e grafikeve. Te dhenat per Small dhe Medium i perkasin ekzekutimeve te meparshme, ndersa te dhenat per Large u rigjeneruan me 3 dhjetor 2026. Prandaj, kohet duhet te interpretohen duke pasur parasysh se matjet jane kryer ne ekzekutime te ndryshme.
+Tabela paraqet rezultatet e eksperimenteve per tri madhesite e grafikeve. Te dhenat jane marre nga skedaret `small-experiment.csv`, `medium-experiment.csv` dhe `large-experiment.csv`, te krijuar nga ekzekutimet e fundit te projektit.
 
-| Grafi | Metoda | Prova | Gjeresia me e mire | Gjeresia mesatare | Devijimi standard | Koha mesatare | Koha totale |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Small | Randomized Min-Degree | 10 | 21 | 21.70 | 0.67 | 0.032 s | 0.324 s |
-| Small | Bounded Min-Fill | 10 | 20 | 20.30 | 0.48 | 0.959 s | 9.594 s |
-| Small | Minimum Degree | 10 | 20 | 20.00 | 0.00 | 0.035 s | 0.345 s |
-| Medium | Randomized Min-Degree | 3 | 273 | 284.33 | 11.02 | 1.533 s | 4.598 s |
-| Medium | Bounded Min-Fill | 3 | 279 | 279.00 | 0.00 | 12.525 s | 37.576 s |
-| Medium | Minimum Degree | 3 | 285 | 285.00 | 0.00 | 2.543 s | 7.630 s |
-| Large | Randomized Min-Degree | 5 | 499 | 499.00 | 0.00 | 27.423 s | 137.117 s |
-| Large | Bounded Min-Fill | 5 | 499 | 499.00 | 0.00 | 132.040 s | 660.198 s |
-| Large | Minimum Degree | 5 | 499 | 499.00 | 0.00 | 22.263 s | 111.314 s |
+| Grafi | Metoda | Prova | Gjeresia me e mire | Gjeresia mesatare | Koha mesatare/prove | Koha totale |
+|---|---|---:|---:|---:|---:|---:|
+| Small | Randomized Min-Degree | 30 | 19 | 21.40 | 0.066 s | 1.993 s |
+| Small | Bounded Min-Fill | 30 | 20 | 20.57 | 1.191 s | 35.734 s |
+| Small | Minimum Degree | 1 | 20 | 20.00 | 0.075 s | 0.075 s |
+| Medium | Randomized Min-Degree | 30 | 272 | 282.83 | 4.340 s | 130.199 s |
+| Medium | Bounded Min-Fill | 5 | 279 | 279.00 | 10.302 s | 51.512 s |
+| Medium | Minimum Degree | 1 | 285 | 285.00 | 3.595 s | 3.595 s |
+| Large | Randomized Min-Degree | 30 | 499 | 499.00 | 56.730 s | 1701.900 s |
+| Large | Bounded Min-Fill | 1 | 499 | 499.00 | 188.374 s | 188.374 s |
+| Large | Minimum Degree | 1 | 499 | 499.00 | 26.810 s | 26.810 s |
 
-Gjeresia per `t = 0` eshte me e mire kur vlera eshte me e vogel. Kufiri i perdorur nga vleresuesi eshte 500; vlerat 499 ne grafikun `large` jane brenda ketij kufiri.
+Gjeresia per `t = 0` eshte me e mire kur vlera eshte me e vogel. Kufiri i perdorur nga vleresuesi eshte 500. Vlerat 499 ne grafikun `large` jane brenda ketij kufiri.
+
+Koha mesatare per prove eshte llogaritur duke pjesetuar kohen totale te matur me numrin e provave. Matja perfshin krijimin e renditjes, llogaritjen e gjeresive dhe operacionet e tjera qe kryhen brenda ciklit te metodes, perfshire perditesimin e frontit Pareto. Prandaj, koha paraqet koston e ekzekutimit te metodes ne konfigurimin e projektit dhe jo vetem kohen e algoritmit te renditjes.
 
 ## Analiza
 
 ### Grafiku Small
 
-Per grafikun `small`, Bounded Min-Fill dhe Minimum Degree arriten gjeresine me te mire 20. Minimum Degree pati edhe gjeresine mesatare me te ulet, 20.00, me devijim standard 0.00. Randomized Min-Degree arriti gjeresi mesatare 21.70.
+Per grafikun `small`, Randomized Min-Degree arriti gjeresine me te mire 19, ndersa gjeresia mesatare ishte 21.40. Bounded Min-Fill arriti gjeresi me te mire 20 dhe mesatare 20.57. Minimum Degree gjithashtu arriti gjeresi 20, me mesatare 20.00.
 
-Sa i perket kohes, Randomized Min-Degree ishte me e shpejta me mesatare 0.032 sekonda per prove, shume afer Minimum Degree me 0.035 sekonda. Bounded Min-Fill ishte dukshem me e ngadalshme, me 0.959 sekonda per prove.
+Sa i perket kohes, Randomized Min-Degree kishte kohen mesatare me te ulet per prove, rreth 0.066 sekonda. Minimum Degree perfundoi nje prove per 0.075 sekonda, ndersa Bounded Min-Fill kishte kohe mesatare rreth 1.191 sekonda per prove. Ne total, Randomized Min-Degree dhe Bounded Min-Fill u ekzekutuan nga 30 here, ndersa Minimum Degree vetem nje here.
 
 ### Grafiku Medium
 
-Per grafikun `medium`, Randomized Min-Degree gjeti gjeresine me te mire 273, ndersa gjeresia mesatare ishte 284.33. Bounded Min-Fill arriti gjeresi 279 ne te tri provat, ndersa Minimum Degree arriti gjeresi 285.
+Per grafikun `medium`, Randomized Min-Degree arriti gjeresine me te mire 272, me gjeresi mesatare 282.83 ne 30 prova. Bounded Min-Fill arriti gjeresi 279 ne pese prova, ndersa Minimum Degree arriti gjeresi 285 ne nje prove.
 
-Randomized Min-Degree ishte edhe metoda me e shpejte, me kohe mesatare 1.533 sekonda per prove. Minimum Degree kishte mesatare 2.543 sekonda, ndersa Bounded Min-Fill ishte me e ngadalshmja me 12.525 sekonda.
+Minimum Degree kishte kohen me te ulet per prove, me 3.595 sekonda. Randomized Min-Degree kishte kohe mesatare rreth 4.340 sekonda per prove, ndersa Bounded Min-Fill rreth 10.302 sekonda per prove. Ne total, keto metoda u ekzekutuan perkatesisht 1, 30 dhe 5 here.
 
 ### Grafiku Large
 
-Per grafikun `large`, te tria metodat arriten gjeresi 499 ne te pese provat. Devijimi standard ishte 0.00 per secilen metode, qe tregon se rezultatet ishin te njejta ne te gjitha provat.
+Per grafikun `large`, te tria metodat arriten gjeresi 499. Randomized Min-Degree e arriti kete rezultat ne 30 prova, ndersa Bounded Min-Fill dhe Minimum Degree nga nje prove secila.
 
-Ky rezultat eshte optimal, sepse grafiku permban nje klike me 500 nyje, e cila percakton kufirin e poshtem 499.
+Gjeresia 499 eshte optimale, sepse grafiku permban nje klike me 500 nyje, e cila jep kufirin e poshtem 499. Meqenese u gjet edhe nje renditje eliminimi me gjeresi 499, kufiri i poshtem dhe ai i siperm jane te barabarte.
 
-Minimum Degree pati kohen mesatare me te ulet, 22.263 sekonda per prove. Randomized Min-Degree kishte mesatare 27.423 sekonda, ndersa Bounded Min-Fill ishte me e ngadalshmja, me 132.040 sekonda per prove.
+Minimum Degree kishte kohen me te ulet per prove, me 26.810 sekonda. Randomized Min-Degree kishte kohe mesatare 56.730 sekonda per prove, ndersa Bounded Min-Fill perfundoi nje prove per 188.374 sekonda. Randomized Min-Degree u ekzekutua 30 here, ndersa dy metodat e tjera nga nje here.
 
 ### Krahasimi grafik
 
-Grafiku `heuristic-comparison.png` paraqet gjeresine me te mire per `t = 0` dhe kohen mesatare te ekzekutimit per secilen metode dhe madhesi grafiku.
+Grafiku `heuristic-comparison.png` paraqet gjeresine me te mire per `t = 0` dhe kohen totale te ekzekutimit per secilen metode dhe madhesi grafiku. Koha paraqitet ne shkalle logaritmike per ta bere me te lehte krahasimin e vlerave qe dallojne shume nga njera-tjetra.
 
 ![Krahasimi i gjeresise dhe kohes per tri metodat](heuristic-comparison.png)
 
 ## Kufizimet e krahasimit
 
-Brenda secilit grafik, te tri metodat u ekzekutuan me numer te njejte provash: 10 per `small`, 3 per `medium` dhe 5 per `large`. Kjo mundeson krahasim me te drejte te rezultateve brenda seciles madhesi grafiku.
+Gjate krahasimit duhet te merret parasysh se metodat nuk jane ekzekutuar me te njejtin numer provash. Per grafikun `small`, Randomized Min-Degree dhe Bounded Min-Fill jane ekzekutuar nga 30 here, ndersa Minimum Degree vetem nje here. Per `medium`, metodat jane ekzekutuar perkatesisht 30, 5 dhe 1 here. Per `large`, Randomized Min-Degree eshte ekzekutuar 30 here, ndersa dy metodat e tjera nga nje here.
 
-Megjithate, numri i provave ndryshon ndermjet madhesive te grafikeve. Prandaj, koha totale e ekzekutimit nuk duhet te perdoret si krahasim i drejtperdrejte i shpejtesise ndermjet grafikeve te ndryshem. Per kete qellim perdoret koha mesatare per prove.
+Per kete arsye, koha totale e ekzekutimit nuk paraqet nje krahasim me te njejtin numer provash. Metodat me me shume prova kane pasur me shume kohe totale ekzekutimi. Gjithashtu, rezultatet mesatare duhet te interpretohen duke pasur parasysh numrin e provave, pasi nje prove e vetme nuk jep te njejtin informacion mbi stabilitetin e metodes si disa prova.
 
-Bounded Min-Fill kontrollon vetem tete kandidate me shkallen me te vogel, per te kufizuar kohen e llogaritjes. Kjo e kufizon hapesiren e kerkimit dhe mund ta pengoje metoden te gjeje renditjen me te mire.
-
-Kjo analize krahason vetem rezultatet per `t = 0`. Skedaret JSON permbajne zgjidhjet e perzgjedhura per pragje te ndryshme, te cilat paraqesin kompromisin mes dy objektivave te problemit.
+Rezultatet tregojne performancen e metodave ne konfigurimin e perdorur ne kete projekt dhe nuk garantojne te njejtin rezultat per cdo ekzekutim ose konfigurim tjeter.
 
 ## Kontrollimi i skedareve te dorezimit
 
@@ -132,10 +132,7 @@ U realizuan 1000 eksperimente me fronte sintetike Pareto. Per secilin rast, rezu
 Local Search uli rastet jo optimale nga 114 ne 22. Keto rezultate tregojne permiresim ne eksperimentet sintetike dhe nuk perfaqesojne garanci per optimumin global ne grafet reale te sfides.
 
 ## Verifikimi me evaluatoren zyrtare te ESA-s
-
-Te gjitha 60 decision vectors te gjeneruara nga projekti u kontrolluan me kodin zyrtar te evaluimit te ESA-s: 20 per secilin nga grafet Small, Medium dhe Large.
-
-Per secilin vector, gjeresia e llogaritur nga evaluatori zyrtar perputhej saktesisht me gjeresine e llogaritur nga implementimi yne.
+Per te 60 zgjidhjet, gjeresia e llogaritur nga evaluatori zyrtar perputhej me gjeresine e llogaritur nga implementimi yne.
 
 | Grafi | Decision vectors te kontrolluara | Perputhja |
 |---|---:|---|
@@ -170,7 +167,9 @@ Konfigurimi me 32 kandidate arriti gjeresine me te mire, por kerkoi me shume koh
 
 U testuan 10 seed-e te ndryshme: 11, 22, 33, 44, 55, 66, 77, 88, 99 dhe 110.
 
-Te gjitha 10 ekzekutimet arriten gjeresi 499. Koha totale per prove, duke perfshire krijimin e renditjes dhe llogaritjen e gjeresise, ishte 19.13 deri ne 21.01 sekonda. Keto kohe nuk jane drejtpersedrejti te krahasueshme me benchmark-un kryesor, i cili mat vetem krijimin e renditjes.
+Te 10 seed-et e testuara, te gjitha ekzekutimet arriten gjeresi 499. Koha e ekzekutimit, duke perfshire krijimin e renditjes dhe llogaritjen e gjeresise, ishte nga 18.12 deri ne 34.05 sekonda, me mesatare 21.82 sekonda. Koha ndryshonte varesisht nga seed-i i perdorur.
+
+Keto matje jane kryer ne nje eksperiment te vecante dhe perfshijne vetem krijimin e renditjes dhe llogaritjen e gjeresise. Prandaj, ato nuk jane drejtpersedrejti te krahasueshme me kohen e benchmark-ut kryesor, i cili perfshin edhe operacionet e perditesimit te frontit Pareto.
 
 Ky rezultat tregon qendrueshmeri te mire te metodes ne kete grafik dhe konfirmon se rezultati 499 nuk varet vetem nga nje seed i vetem.
 
@@ -196,10 +195,14 @@ Ky eksperiment mat vetem kohen e llogaritjes se gjeresise dhe nuk perfshin kohen
 
 ## Perfundim
 
-Eksperimentet tregojne se asnje metode nuk eshte domosdoshmerisht me e mira per te gjithe grafiket.
+Nga rezultatet e eksperimenteve shihet se secila metode ka performuar ndryshe, varesisht nga madhesia dhe struktura e grafit.
 
-Per `small`, Bounded Min-Fill dhe Minimum Degree arriten gjeresine me te mire 20, ndersa Minimum Degree pati gjeresine mesatare me te ulet. Per `medium`, Randomized Min-Degree gjeti rezultatin me te mire, 273. Per `large`, te tria metodat arriten gjeresi 499 ne pese prova, rezultat qe eshte matematikisht optimal per kete grafik.
+Per grafikun `small`, Randomized Min-Degree arriti gjeresine me te mire prej 19 dhe kohen mesatare me te ulet per prove. Per grafikun `medium`, kjo metode arriti rezultatin me te mire prej 272, ndersa Minimum Degree kishte kohen me te ulet per prove. Per grafikun `large`, te tri metodat arriten gjeresi 499, ndersa Minimum Degree ishte me e shpejta per prove.
 
-Ne aspektin e kohes, Randomized Min-Degree ishte me e shpejta per `small` dhe `medium`, ndersa Minimum Degree ishte me e shpejta per `large`. Bounded Min-Fill ishte metoda me e ngadalshme ne te tri rastet.
+Bounded Min-Fill arriti rezultate te mira ne aspektin e gjeresise, por kerkoi me shume kohe ekzekutimi. Randomized Min-Degree tregoi rezultate te mira ne grafiket Small dhe Medium, ndersa Minimum Degree ishte me efikase ne kohe per grafiket Medium dhe Large.
 
-Rezultatet tregojne se zgjedhja e heuristikes ndikon si ne cilesine e renditjes se eliminimit, ashtu edhe ne kohen e ekzekutimit. Permiresime te ardhshme mund te perfshijne optimizimin e Bounded Min-Fill, krahasimin me buxhet te barabarte kohor dhe testimin ne me shume raste.
+Per grafikun `large` u vertetua se gjeresia 499 eshte optimale. Kjo u vertetua duke gjetur nje klike me 500 nyje, e cila jep kufirin e poshtem 499, dhe duke arritur te njejten gjeresi me renditjen e eliminimit.
+
+Gjithashtu, eksperimenti me Local Search tregoi permiresim te hypervolume nga 88.6% ne 97.8%, duke ndihmuar ne permiresimin e zgjidhjeve te zgjedhura nga fronti Pareto.
+
+Ne perfundim, rezultatet tregojne se kombinimi i heuristikave, frontit Pareto dhe Local Search ndihmon ne gjetjen e zgjidhjeve cilesore per problemin Torso Decompositions. Rezultatet e eksperimenteve vlejne per konfigurimet e testuara dhe duhet te interpretohen duke pasur parasysh numrin e provave te perdorura.
