@@ -155,7 +155,7 @@ Projekti permban teste per eliminimin e nyjeve, leximin dhe krijimin e grafit, m
 Per t'i ekzekutuar te gjitha testet, perdoret komanda:
 
 ```cmd
-py -m pytest -v
+py -m pytest tests/ -v
 ```
 
 ## Kontrollimi i rezultateve
@@ -178,18 +178,20 @@ reports/results-analysis.md
 
 Ne kete raport paraqiten rezultatet e tri metodave, krahasimi i gjeresise per `t = 0`, koha e ekzekutimit dhe eksperimentet shtese te realizuara gjate projektit.
 
-## Verifikimi me evaluatoren zyrtare te ESA-s
+## Verifikimi me evaluatoren ESA
 
-Jane kontrolluar 60 *decision vectors* me kodin zyrtar te evaluimit te ESA-s, nga 20 per secilin grafik. Gjeresite e llogaritura nga evaluatori jane perputhur me rezultatet e implementimit tone.
+Te gjitha 60 decision vectors te skedareve aktuale JSON u testuan lokalisht me kodin e evaluatorit ESA. Per testim u perdor klasa `graph_torso_udp` dhe funksioni `fitness()` per secilin vektor.
 
-| Grafi | Zgjidhje te verifikuara |
-|---|---:|
-| Small | 20/20 |
-| Medium | 20/20 |
-| Large | 20/20 |
-| **Gjithsej** | **60/60** |
+| Grafi | Nyje | Decision vectors | Hypervolume |
+|---|---:|---:|---:|
+| Small | 1357 | 20/20 | 1815884 |
+| Medium | 1399 | 20/20 | 1612081 |
+| Large | 2426 | 20/20 | 4795966 |
+| **Gjithsej** | **5182** | **60/60** | - |
 
-**Shenim:** Ky verifikim eshte kryer me nje version te meparshem te kodit te heuristikave. Skedaret JSON te dorezimit nuk kane ndryshuar pas ketij verifikimi, prandaj perputhja 60/60 vlen per 60 *decision vectors* qe permbajne. Megjithate, ky kontroll nuk perben verifikim te versionit aktual te kodit ne platformen zyrtare te ESA-s dhe nuk tregon ndonje rezultat apo renditje ne *leaderboard*-in e sfides.
+Vleresimi u krye lokalisht. Inicializimi automatik i grafikut `easy.gr`, i cili nuk gjendej ne projekt, u anashkalua vetem gjate ngarkimit te modulit te evaluatorit. Skedari origjinal i evaluatorit nuk u ndryshua.
+
+Ky test konfirmon vleresimin e 60 zgjidhjeve aktuale me funksionin `fitness()` dhe llogaritjen e Hypervolume. Megjithate, rezultatet lokale nuk perbejne renditje zyrtare ne leaderboard-in e ESA-s dhe nuk percaktojne poziten e projektit ne sfide.
 
 ## Kufizimet
 

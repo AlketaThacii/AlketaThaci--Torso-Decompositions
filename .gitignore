@@ -1,5 +1,20 @@
+# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Virtual environments
 .venv/
+.venv-*/
 venv/
+
+# Temporary files
+temp-pygmo/
+
+# Local evaluator files
+esa_evaluator.py
+test_evaluator*.py
+
+# Report backups
+reports/results-analysis-backup*
+reports/results-analysis-previous.md
