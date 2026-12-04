@@ -131,19 +131,36 @@ U realizuan 1000 eksperimente me fronte sintetike Pareto. Per secilin rast, rezu
 
 Local Search uli rastet jo optimale nga 114 ne 22. Keto rezultate tregojne permiresim ne eksperimentet sintetike dhe nuk perfaqesojne garanci per optimumin global ne grafet reale te sfides.
 
-## Verifikimi me evaluatoren zyrtare te ESA-s
-Per te 60 zgjidhjet, gjeresia e llogaritur nga evaluatori zyrtar perputhej me gjeresine e llogaritur nga implementimi yne.
+## Verifikimi me evaluatoren ESA
 
-| Grafi | Decision vectors te kontrolluara | Perputhja |
-|---|---:|---|
-| Small | 20/20 | E plote |
-| Medium | 20/20 | E plote |
-| Large | 20/20 | E plote |
-| **Gjithsej** | **60/60** | **E plote** |
+Te gjitha 60 decision vectors te skedareve aktuale JSON u testuan me kodin e evaluatorit ESA. Per testim u perdor klasa `graph_torso_udp` dhe funksioni `fitness()` per secilin vektor. U llogarit gjithashtu Hypervolume duke perdorur piken referente `[n, n]`, ku `n` eshte numri i nyjeve te grafikut.
 
-Ky kontroll konfirmon perputhjen e llogaritjes se fitness-it per keto 60 zgjidhje me evaluatoren zyrtare. Nuk perben rezultat te renditjes ne platformen e sfides dhe nuk garanton pozicion ne leaderboard.
+### Rezultatet e vleresimit
 
-Shenim: Verifikimi 60/60 eshte kryer me nje version te meparshem te kodit te heuristikes. Skedaret JSON te dorezimit nuk kane ndryshuar pas ketij verifikimi, prandaj rezultatet e kontrollit vlejne per 60 decision vectors qe permbajne. Megjithate, verifikimi nuk perben vleresim te versionit aktual te kodit ne platformen zyrtare te ESA-s.
+| Grafi | Nyje | Decision vectors | Hypervolume | combine_scores |
+|---|---:|---:|---:|---:|
+| Small | 1357 | 20/20 | 1815884 | -1815884 |
+| Medium | 1399 | 20/20 | 1612081 | -1612081 |
+| Large | 2426 | 20/20 | 4795966 | -4795966 |
+| **Gjithsej** | **5182** | **60/60** | - | - |
+
+Funksioni `fitness()` kthen dy objektiva: `max_degree` dhe `threshold`. Te dy objektivat minimizohen.
+
+Per secilin grafik u moren rezultatet vijuese:
+
+- **Small:** `max_degree` varion nga 0 deri ne 19, ndersa `threshold` nga 0 deri ne 1356.
+- **Medium:** `max_degree` varion nga 13 deri ne 272, ndersa `threshold` nga 0 deri ne 1385.
+- **Large:** `max_degree` varion nga 19 deri ne 499, ndersa `threshold` nga 0 deri ne 2406.
+
+Rezultatet tregojne kompromisin ndermjet dy objektivave: permiresimi i njerit objektiv nuk nenkupton domosdoshmerisht permiresimin e tjetrit. Per kete arsye, Hypervolume perdoret per te vleresuar cilesine e bashkesise se zgjidhjeve Pareto.
+
+### Metodologjia dhe kufizimet
+
+Vleresimi u krye lokalisht, duke perdorur kodin e evaluatorit ESA. Per shkak se skedari origjinal tentonte te ngarkonte automatikisht nje grafik `easy.gr` qe nuk gjendej ne projekt, inicializimi automatik u anashkalua vetem gjate ngarkimit te modulit. Skedari origjinal i evaluatorit nuk u ndryshua.
+
+Te tri grafet u ngarkuan nga skedaret perkates `.gr`, dhe te gjitha 60 zgjidhjet u vleresuan me sukses.
+
+Ky test konfirmon rezultatet e funksionit `fitness()` dhe llogaritjen e Hypervolume per skedaret aktuale te dorezimit. Megjithate, rezultatet lokale nuk perbejne renditje zyrtare ne leaderboard-in e ESA-s dhe nuk mund te perdoren per te percaktuar poziten e projektit ne sfide.
 
 
 ## Eksperimente shtese dhe analiza e parametrave
