@@ -122,9 +122,11 @@ Grafiku ruhet ne:
 reports/heuristic-comparison.png
 ```
 
-Skripti perdor te dhenat nga tre skedaret `small-benchmark.csv`, `medium-benchmark.csv` dhe `large-benchmark.csv`, te cilet duhet te ekzistojne paraprakisht ne folderin `results/`.
+Skripti perdor te dhenat nga tre skedaret `small-experiment.csv`, `medium-experiment.csv` dhe `large-experiment.csv`, te cilet duhet te ekzistojne paraprakisht ne folderin `results/`.
 
-Aktualisht, benchmark-u i vecante perditeson vetem rezultatet e grafikut Large. Rezultatet per Small dhe Medium jane marre nga ekzekutime te meparshme. Per kete arsye, kohet e paraqitura ne grafik jane matur ne sesione te ndryshme dhe duhet te krahasohen duke pasur parasysh kete dallim.
+Benchmark-u i vecante ruan rezultatet ne skedarin `large-benchmark.csv` dhe nuk i ndryshon automatikisht te dhenat qe perdoren per krijimin e grafikut. Per kete arsye, grafiku bazohet ne rezultatet eksperimentale te ruajtura paraprakisht ne skedaret `*-experiment.csv`.
+
+Rezultatet per Small dhe Medium jane marre nga ekzekutime te meparshme, ndersa rezultatet per Large jane perditesuar me 3 dhjetor 2026. Kohet e paraqitura ne grafik jane matur ne sesione te ndryshme dhe duhet te krahasohen duke pasur parasysh kete dallim.
 
 ## Optimizimi Pareto dhe Local Search
 
@@ -169,7 +171,6 @@ py src/validate_results.py
 Validuesi kontrollon strukturen e skedareve, numrin e zgjidhjeve, gjatesine e secilit *decision vector*, renditjen e nyjeve dhe vleren e pragut `t`.
 
 ## Rezultatet dhe analiza
-
 Analiza e rezultateve gjendet ne skedarin:
 
 ```text
