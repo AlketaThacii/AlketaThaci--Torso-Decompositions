@@ -1,4 +1,4 @@
-﻿# Analiza e rezultateve
+# Analiza e rezultateve
 
 ## Qellimi
 
@@ -133,9 +133,9 @@ Local Search uli rastet jo optimale nga 114 ne 22. Keto rezultate tregojne permi
 
 ## Verifikimi me evaluatoren ESA
 
-Te gjitha 60 decision vectors te skedareve aktuale JSON u testuan me kodin e evaluatorit ESA. Per testim u perdor klasa `graph_torso_udp` dhe funksioni `fitness()` per secilin vektor. U llogarit gjithashtu Hypervolume duke perdorur piken referente `[n, n]`, ku `n` eshte numri i nyjeve te grafikut.
+Ne nje version paraprak te rezultateve u krye verifikimi lokal i 60 decision vectors me kodin e evaluatorit ESA. Per testim u perdoren klasa `graph_torso_udp` dhe funksioni `fitness()` per secilin vektor. U llogarit gjithashtu Hypervolume duke perdorur piken referente `[n, n]`, ku `n` eshte numri i nyjeve te grafikut.
 
-### Rezultatet e vleresimit
+### Rezultatet e verifikimit paraprak
 
 | Grafi | Nyje | Decision vectors | Hypervolume | combine_scores |
 |---|---:|---:|---:|---:|
@@ -154,13 +154,19 @@ Per secilin grafik u moren rezultatet vijuese:
 
 Rezultatet tregojne kompromisin ndermjet dy objektivave: permiresimi i njerit objektiv nuk nenkupton domosdoshmerisht permiresimin e tjetrit. Per kete arsye, Hypervolume perdoret per te vleresuar cilesine e bashkesise se zgjidhjeve Pareto.
 
+### Perditesimi i rezultatit Small
+
+Pas verifikimit paraprak, submission-i Small Graph u permiresua me nje eksperiment te fokusuar ne nyjet kritike. Hypervolume i ri lokal eshte **1816033**, krahasuar me vleren paraprake 1815884.
+
+Ky rezultat u rillogarit dhe u verifikua duke perdorur pikat e ruajtura ne rezultatet eksperimentale. Te 20 decision vectors kaluan validimin strukturor dhe te gjitha 44 testet e projektit kaluan me sukses.
+
+Verifikimi me evaluatoren ESA nuk eshte perseritur pas ketij perditesimi. Prandaj, vlera 1816033 paraqet rezultatin e verifikuar lokalisht, jo nje rezultat te ri te konfirmuar nga evaluatori zyrtar.
+
 ### Metodologjia dhe kufizimet
 
-Vleresimi u krye lokalisht, duke perdorur kodin e evaluatorit ESA. Per shkak se skedari origjinal tentonte te ngarkonte automatikisht nje grafik `easy.gr` qe nuk gjendej ne projekt, inicializimi automatik u anashkalua vetem gjate ngarkimit te modulit. Skedari origjinal i evaluatorit nuk u ndryshua.
+Vleresimi paraprak u krye lokalisht, duke perdorur kodin e evaluatorit ESA. Per shkak se skedari origjinal tentonte te ngarkonte automatikisht nje grafik `easy.gr` qe nuk gjendej ne projekt, inicializimi automatik u anashkalua vetem gjate ngarkimit te modulit. Skedari origjinal i evaluatorit nuk u ndryshua.
 
-Te tri grafet u ngarkuan nga skedaret perkates `.gr`, dhe te gjitha 60 zgjidhjet u vleresuan me sukses.
-
-Ky test konfirmon rezultatet e funksionit `fitness()` dhe llogaritjen e Hypervolume per skedaret aktuale te dorezimit. Megjithate, rezultatet lokale nuk perbejne renditje zyrtare ne leaderboard-in e ESA-s dhe nuk mund te perdoren per te percaktuar poziten e projektit ne sfide.
+Ky verifikim lokal nuk perben renditje zyrtare ne leaderboard-in e ESA-s dhe nuk mund te perdoret per te percaktuar poziten e projektit ne sfide.
 
 
 ## Eksperimente shtese dhe analiza e parametrave
@@ -221,5 +227,7 @@ Bounded Min-Fill arriti rezultate te mira ne aspektin e gjeresise, por kerkoi me
 Per grafikun `large` u vertetua se gjeresia 499 eshte optimale. Kjo u vertetua duke gjetur nje klike me 500 nyje, e cila jep kufirin e poshtem 499, dhe duke arritur te njejten gjeresi me renditjen e eliminimit.
 
 Gjithashtu, eksperimenti me Local Search tregoi permiresim te hypervolume nga 88.6% ne 97.8%, duke ndihmuar ne permiresimin e zgjidhjeve te zgjedhura nga fronti Pareto.
+
+Per grafikun `small`, eksperimenti shtese me fokus ne nyjet kritike permiresoi Hypervolume nga 1815884 ne 1816033. Ky rezultat u verifikua lokalisht duke perdorur pikat e ruajtura eksperimentale. Megjithate, evaluatori zyrtar i ESA-s nuk u riekzekutua pas ketij perditesimi.
 
 Ne perfundim, rezultatet tregojne se kombinimi i heuristikave, frontit Pareto dhe Local Search ndihmon ne gjetjen e zgjidhjeve cilesore per problemin Torso Decompositions. Rezultatet e eksperimenteve vlejne per konfigurimet e testuara dhe duhet te interpretohen duke pasur parasysh numrin e provave te perdorura.
