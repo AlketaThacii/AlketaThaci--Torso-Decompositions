@@ -34,35 +34,35 @@ Bounded Min-Fill perdor vetem tete kandidatet me shkallen me te vogel ne cdo hap
 
 ```text
 Torso-Decompositions/
-├── data/
-│   ├── small.gr
-│   ├── medium.gr
-│   └── large.gr
-├── experiments/
-│   └── skriptet per eksperimente dhe analiza
-├── reports/
-│   ├── heuristic-comparison.png
-│   └── results-analysis.md
-├── results/
-│   └── skedaret JSON dhe CSV
-├── src/
-│   ├── elimination.py
-│   ├── graph.py
-│   ├── heuristics.py
-│   ├── main.py
-│   ├── pareto.py
-│   ├── plot_results.py
-│   └── validate_results.py
-├── tests/
-│   ├── test_elimination.py
-│   ├── test_graph.py
-│   ├── test_heuristics.py
-│   └── test_pareto.py
-├── benchmark.py
-├── requirements.txt
-└── README.md
+|-- data/
+|   |-- small.gr
+|   |-- medium.gr
+|   `-- large.gr
+|-- experiments/
+|   `-- skriptet per eksperimente dhe analiza
+|-- reports/
+|   |-- benchmark-comparison.png
+|   |-- heuristic-comparison.png
+|   `-- results-analysis.md
+|-- results/
+|   `-- rezultatet JSON dhe CSV per te tre grafet
+|-- src/
+|   |-- elimination.py
+|   |-- graph.py
+|   |-- heuristics.py
+|   |-- main.py
+|   |-- pareto.py
+|   |-- plot_results.py
+|   `-- validate_results.py
+|-- tests/
+|   |-- test_elimination.py
+|   |-- test_graph.py
+|   |-- test_heuristics.py
+|   `-- test_pareto.py
+|-- benchmark.py
+|-- requirements.txt
+`-- README.md
 ```
-
 ## Instalimi
 
 Per ta ekzekutuar projektin nevojitet Python dhe bibliotekat `matplotlib` dhe `pytest`.
@@ -181,18 +181,11 @@ Ne kete raport paraqiten rezultatet e tri metodave, krahasimi i gjeresise per `t
 
 ## Verifikimi me evaluatoren ESA
 
-Te gjitha 60 decision vectors te skedareve aktuale JSON u testuan lokalisht me kodin e evaluatorit ESA. Per testim u perdor klasa `graph_torso_udp` dhe funksioni `fitness()` per secilin vektor.
+Ne nje verifikim paraprak, 60 decision vectors u testuan lokalisht me kodin e evaluatorit ESA, me nga 20 vektore per secilin graf.
 
-| Grafi | Nyje | Decision vectors | Hypervolume |
-|---|---:|---:|---:|
-| Small | 1357 | 20/20 | 1815884 |
-| Medium | 1399 | 20/20 | 1612081 |
-| Large | 2426 | 20/20 | 4795966 |
-| **Gjithsej** | **5182** | **60/60** | - |
+Ky verifikim u krye para perditesimit te fundit te rezultatit per Small. Pas permiresimit te Hypervolume per Small nga 1815884 ne 1816033, rezultati i ri u verifikua lokalisht duke perdorur pikat e ruajtura eksperimentale. Evaluatori zyrtar i ESA-s nuk u riekzekutua pas ketij perditesimi.
 
-Vleresimi u krye lokalisht. Inicializimi automatik i grafikut `easy.gr`, i cili nuk gjendej ne projekt, u anashkalua vetem gjate ngarkimit te modulit te evaluatorit. Skedari origjinal i evaluatorit nuk u ndryshua.
-
-Ky test konfirmon vleresimin e 60 zgjidhjeve aktuale me funksionin `fitness()` dhe llogaritjen e Hypervolume. Megjithate, rezultatet lokale nuk perbejne renditje zyrtare ne leaderboard-in e ESA-s dhe nuk percaktojne poziten e projektit ne sfide.
+Rezultatet e verifikimit paraprak nuk duhet te interpretohen si verifikim i plote i versionit aktual ose si renditje zyrtare ne leaderboard-in e ESA-s.
 
 ## Kufizimet
 
